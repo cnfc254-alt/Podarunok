@@ -67,13 +67,14 @@ const LETTERS = [
 // ==============================================
 const $=id=>document.getElementById(id);
 let preview=-1, shown="";
-const lit={h1:false,h2:false};
+const at={me:0,you:0}; // время последних огоньков
+const fresh=r=>Date.now()-at[r]<10*6e4; // свет горит 10 минут
 const left=ms=>ms<=0?"настал!":[ms/36e5,ms/6e4%60,ms/1e3%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
 function tick(){
  const now=preview<0?Date.now():LETTERS[preview][0]??MINE-6e4;
  $("t1").textContent=left(MINE-now); $("t2").textContent=left(HERS-now);
- $("h1").classList.toggle("on",now>=MINE||lit.h1);
- $("h2").classList.toggle("on",now>=HERS||lit.h2);
+ $("h1").classList.toggle("on",now>=MINE||fresh("you"));
+ $("h2").classList.toggle("on",now>=HERS||fresh("me"));
  const open=LETTERS.filter(l=>l[0]===null||now>=l[0]).reverse();
  const key=open.length+"";
  if(key!==shown){shown=key;$("letters").replaceChildren(...open.map(l=>{const a=document.createElement("article");a.textContent=l[1];return a}));if(now>=HERS)party=600}
@@ -82,21 +83,26 @@ function tick(){
 const DB="https://podarunok-7e913-default-rtdb.europe-west1.firebasedatabase.app";
 const [,role,room]=location.hash.match(/^#(me|you)-([a-z0-9]{12,})$/)||[];
 const say=t=>$("status").textContent=t;
-function fly(from){ // "me" или "you"
- const to=from==="me"?"h2":"h1";
+function fly(from,t){ // "me" или "you"
  $("path").setAttribute("path",from==="me"?"M75 150Q180 40 285 150":"M285 150Q180 40 75 150");
  $("path").beginElement();
- setTimeout(()=>{lit[to]=true;tick()},2400);
+ setTimeout(()=>{at[from]=t;tick()},2400);
 }
 if(!role){$("send").disabled=true;say("Открой страницу по своей личной ссылке.")}
 else{
  const other=role==="me"?"you":"me", key="seen-"+room;
- let seen=0;try{seen=+localStorage.getItem(key)||0}catch(e){}
+ let seen=0, first=true;try{seen=+localStorage.getItem(key)||0}catch(e){}
  const es=new EventSource(`${DB}/rooms/${room}.json`);
  es.addEventListener("put",e=>{
   const {path,data}=JSON.parse(e.data);
-  const t=path==="/"?data?.[other]:path==="/"+other?data:0;
-  if(t>seen){seen=t;try{localStorage.setItem(key,t)}catch(e){}fly(other);say("Тебе прилетел огонёк ✨")}
+  for(const r of ["me","you"]){
+   const t=path==="/"?data?.[r]:path==="/"+r?data:0;
+   if(!t)continue;
+   if(r===role){if(first)at[r]=t}
+   else if(t>seen){seen=t;try{localStorage.setItem(key,t)}catch(e){}fly(r,t);say("Тебе прилетел огонёк ✨")}
+   else at[r]=t;
+  }
+  first=false;tick();
  });
  es.onopen=()=>say("");
  es.onerror=()=>say("Нет связи, пробую снова…");
@@ -105,7 +111,7 @@ else{
   try{
    const r=await fetch(`${DB}/rooms/${room}/${role}.json`,{method:"PUT",body:'{".sv":"timestamp"}'});
    if(!r.ok)throw 0;
-   fly(role);say("Огонёк улетел");
+   fly(role,await r.json());say("Огонёк улетел");
   }catch(e){say("Не получилось отправить, попробуй ещё раз")}
   setTimeout(()=>$("send").disabled=false,3000);
  };
