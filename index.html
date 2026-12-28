@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Два окна</title>
+<meta name="claude:search" content="Новогодняя открытка: два окна в снежную ночь, два отсчёта до полуночи в разных часовых поясах, письма и салют.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#17234a;--far:#2d3f73;--snow:#e8eefc;--lamp:#ffc766;--berry:#c84b63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--sky),var(--far)) var(--sky);color:var(--snow);font:500 19px/1.45 "Cormorant Garamond",Georgia,serif;text-align:center}
+main{max-width:460px;margin:auto;padding:24px 18px 40px;position:relative}
+h1{font-size:34px;margin:0 0 16px;font-weight:600}
+.timers{display:flex;gap:12px}
+.timers div{flex:1}
+.timers b{display:block;font-size:30px;font-variant-numeric:tabular-nums;color:var(--lamp)}
+svg{width:100%;display:block;margin:14px 0}
+.win{fill:#0d1430;transition:fill 1.5s,filter 1.5s}
+.on .win{fill:var(--lamp);filter:drop-shadow(0 0 14px var(--lamp))}
+button{font:inherit;background:var(--berry);color:#fff;border:0;border-radius:30px;padding:10px 24px;cursor:pointer}
+article{background:var(--snow);color:var(--sky);border-radius:4px;padding:14px 18px;margin:14px 0;text-align:left;white-space:pre-line}
+#moon{cursor:pointer}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<main>
+<h1>Два окна, один Новый год</h1>
+<div class="timers">
+ <div>мой Новый год<b id="t1"></b></div>
+ <div>твой Новый год<b id="t2"></b></div>
+</div>
+<svg viewBox="0 0 360 230" aria-label="Два домика">
+ <circle id="moon" cx="180" cy="36" r="18" fill="#f6f1d5"/>
+ <path d="M0 205Q90 180 180 205T360 200V230H0Z" fill="#e8eefc"/>
+ <g id="h1"><path d="M30 118L24 66L66 98ZM120 118L126 66L84 98Z" fill="#8d929e"/><path d="M35 104L32 80L52 97ZM115 104L118 80L98 97Z" fill="#e59a9a"/><path d="M20 200V150C20 112 42 92 75 92S130 112 130 150V200Z" fill="#8d929e"/><g fill="#6b4a32"><circle cx="52" cy="99" r="11"/><circle cx="65" cy="91" r="13"/><circle cx="81" cy="89" r="13"/><circle cx="96" cy="97" r="12"/><circle cx="59" cy="108" r="8"/></g><rect class="win" x="40" y="124" width="28" height="21" rx="4"/><rect class="win" x="82" y="124" width="28" height="21" rx="4"/><path d="M40 124h28v21H40ZM82 124h28v21H82ZM68 131h14M40 130L23 126M110 130L127 126" fill="none" stroke="#15151c" stroke-width="4"/><path d="M70 153h10l-5 6Z" fill="#e59a9a"/><path d="M66 163q5 6 9-3q4 9 9 3" fill="none" stroke="#3c3f4a" stroke-width="2"/><path d="M22 158L8 154M21 167L6 169M128 158L142 154M129 167L144 169" stroke="#e8eefc" stroke-width="2"/><g fill="#a7acb7"><circle cx="61" cy="193" r="7"/><circle cx="89" cy="193" r="7"/></g></g>
+ <g id="h2"><path d="M240 118L232 72L272 98ZM330 118L338 72L298 98Z" fill="#8a5a44"/><path d="M243 105L239 84L259 98ZM327 105L331 84L311 98Z" fill="#e59a9a"/><path d="M228 200V152C228 112 252 92 285 92S342 112 342 152V200Z" fill="#a06a4d"/><path d="M264 97L250 62L276 87L274 45L287 85Z" fill="#a6e22e"/><path d="M279 93L293 42L294 86L316 55L305 97Z" fill="#8e4fd0"/><path d="M283 93L282 58L295 93Z" fill="#a6e22e"/><circle class="win" cx="262" cy="132" r="13"/><circle class="win" cx="308" cy="132" r="13"/><ellipse cx="285" cy="172" rx="33" ry="28" fill="#e59a9a" stroke="#6b4232" stroke-width="3"/><path d="M262 195Q285 212 308 195" fill="none" stroke="#6b4232" stroke-width="3"/><path d="M229 164L211 158M228 173L208 173M229 182L211 188M341 164L359 158M342 173L362 173M341 182L359 188" fill="none" stroke="#fff6e0" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="274" cy="172" rx="5" ry="9" fill="#6b4232"/><ellipse cx="296" cy="172" rx="5" ry="9" fill="#6b4232"/><path d="M255 182Q240 180 242 162Q249 174 259 172ZM315 182Q330 180 328 162Q321 174 311 172Z" fill="#fff6e0"/></g>
+ <g fill="#c84b63"></g>
+ <g fill="#e8eefc" opacity=".55"></g>
+ 
+ <path d="M180 125L162 158H170L154 182H164L148 202H212L196 182H206L190 158H198Z" fill="#2f7a64"/>
+ <g fill="#ffc766"><circle cx="180" cy="124" r="5"/><circle cx="172" cy="160" r="3"/><circle cx="190" cy="176" r="3"/><circle cx="168" cy="192" r="3"/></g>
+ <text x="75" y="222" text-anchor="middle" fill="#17234a">у меня</text><text x="285" y="222" text-anchor="middle" fill="#17234a">у тебя</text>
+ <circle id="fly" r="5" fill="#ffc766" opacity="0">
+  <animateMotion id="path" dur="2.5s" begin="indefinite" path="M285 150Q180 40 75 150"/>
+  <set attributeName="opacity" to="1" begin="path.begin" dur="2.5s"/>
+ </circle>
+</svg>
+<button id="send">Отправить огонёк</button>
+<p id="status" aria-live="polite"></p>
+<div id="letters" aria-live="polite"></div>
+</main>
+<script>
+// ===== ТВОИ ТЕКСТЫ: замени всё в [скобках] =====
+const MINE = Date.parse("2027-01-01T00:00:00+05:00");
+const HERS = Date.parse("2027-01-01T00:00:00+03:00");
+const LETTERS = [
+ [null, "Пока ждём, нажми «Отправить огонёк». Я приготовил тебе кое-что на эту ночь."],
+ [MINE, "Я уже в 2027-м. Тут всё хорошо, не хватает только тебя.\n[что-то своё]"],
+ [MINE+30*6e4, "Письмо из будущего №1\n[любимое воспоминание за год]"],
+ [MINE+60*6e4, "Письмо из будущего №2\n[за что ты ей благодарен]"],
+ [MINE+90*6e4, "Письмо из будущего №3\n[планы на вас в 2027-м]"],
+ [HERS, "С Новым годом, [имя]!\n[главное поздравление]"]
+];
+// ==============================================
+const $=id=>document.getElementById(id);
+let preview=-1, shown="";
+const lit={h1:false,h2:false};
+const left=ms=>ms<=0?"настал!":[ms/36e5,ms/6e4%60,ms/1e3%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+function tick(){
+ const now=preview<0?Date.now():LETTERS[preview][0]??MINE-6e4;
+ $("t1").textContent=left(MINE-now); $("t2").textContent=left(HERS-now);
+ $("h1").classList.toggle("on",now>=MINE||lit.h1);
+ $("h2").classList.toggle("on",now>=HERS||lit.h2);
+ const open=LETTERS.filter(l=>l[0]===null||now>=l[0]).reverse();
+ const key=open.length+"";
+ if(key!==shown){shown=key;$("letters").replaceChildren(...open.map(l=>{const a=document.createElement("article");a.textContent=l[1];return a}));if(now>=HERS)party=600}
+}
+// ===== связь между двумя телефонами =====
+const DB="https://podarunok-7e913-default-rtdb.europe-west1.firebasedatabase.app";
+const [,role,room]=location.hash.match(/^#(me|you)-([a-z0-9]{12,})$/)||[];
+const say=t=>$("status").textContent=t;
+function fly(from){ // "me" или "you"
+ const to=from==="me"?"h2":"h1";
+ $("path").setAttribute("path",from==="me"?"M75 150Q180 40 285 150":"M285 150Q180 40 75 150");
+ $("path").beginElement();
+ setTimeout(()=>{lit[to]=true;tick()},2400);
+}
+if(!role){$("send").disabled=true;say("Открой страницу по своей личной ссылке.")}
+else{
+ const other=role==="me"?"you":"me", key="seen-"+room;
+ let seen=0;try{seen=+localStorage.getItem(key)||0}catch(e){}
+ const es=new EventSource(`${DB}/rooms/${room}.json`);
+ es.addEventListener("put",e=>{
+  const {path,data}=JSON.parse(e.data);
+  const t=path==="/"?data?.[other]:path==="/"+other?data:0;
+  if(t>seen){seen=t;try{localStorage.setItem(key,t)}catch(e){}fly(other);say("Тебе прилетел огонёк ✨")}
+ });
+ es.onopen=()=>say("");
+ es.onerror=()=>say("Нет связи, пробую снова…");
+ $("send").onclick=async()=>{
+  $("send").disabled=true;
+  try{
+   const r=await fetch(`${DB}/rooms/${room}/${role}.json`,{method:"PUT",body:'{".sv":"timestamp"}'});
+   if(!r.ok)throw 0;
+   fly(role);say("Огонёк улетел");
+  }catch(e){say("Не получилось отправить, попробуй ещё раз")}
+  setTimeout(()=>$("send").disabled=false,3000);
+ };
+}
+// Проверка: 5 тапов по луне переключают этапы ночи
+let taps=0;$("moon").onclick=()=>{if(++taps>=5){preview=(preview+1)%LETTERS.length;tick()}};
+// снег и салют
+const c=$("c"),x=c.getContext("2d");let W,H,party=0,sparks=[];
+const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();onresize=size;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const flakes=Array.from({length:calm?0:90},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2+1}));
+function draw(){
+ x.clearRect(0,0,W,H);x.fillStyle="#e8eefc";
+ for(const f of flakes){f.y=(f.y+f.r*.0006)%1;x.beginPath();x.arc(f.x*W+Math.sin(f.y*20)*8,f.y*H,f.r,0,7);x.fill()}
+ if(party>0&&!calm&&party--%35===0){const px=W*(.15+Math.random()*.7),py=H*(.1+Math.random()*.35),h=Math.random()*360;for(let i=0;i<50;i++){const a=i/50*6.28,v=1+Math.random()*2.5;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:70,h})}}
+ sparks=sparks.filter(s=>s.l-->0);
+ for(const s of sparks){s.x+=s.vx;s.y+=s.vy;s.vy+=.03;x.fillStyle=`hsla(${s.h},90%,70%,${s.l/70})`;x.fillRect(s.x,s.y,3,3)}
+ requestAnimationFrame(draw);
+}
+draw();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
