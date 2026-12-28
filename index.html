@@ -90,7 +90,7 @@ function fly(from,t){ // "me" или "you"
 }
 if(!role){$("send").disabled=true;say("Открой страницу по своей личной ссылке.")}
 else{
- const other=role==="me"?"you":"me", key="seen-"+room;
+ const other=role==="me"?"you":"me", key="seen-"+role+"-"+room;
  let seen=0, first=true;try{seen=+localStorage.getItem(key)||0}catch(e){}
  const es=new EventSource(`${DB}/rooms/${room}.json`);
  es.addEventListener("put",e=>{
