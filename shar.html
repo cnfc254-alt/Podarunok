@@ -34,7 +34,7 @@ const TEXTS=["[фраза 1]","[фраза 2]","[фраза 3]","[фраза 4]"
 const $=id=>document.getElementById(id);
 const photos=[];
 for(let n=1;n<=10;n++){const p=new Image();p.onload=()=>photos[n-1]=p.src;p.src=n+".jpg"}
-const flakes=Array.from({length:120},()=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("r",1+Math.random()*2.5);$("snow").append(el);return{el,x:Math.random()*340+10,y:250+Math.random()*90,s:Math.random()+.5}});
+const flakes=Array.from({length:320},()=>{const el=document.createElementNS("http://www.w3.org/2000/svg","circle");el.setAttribute("r",1+Math.random()*2.5);$("snow").append(el);return{el,x:Math.random()*340+10,y:250+Math.random()*90,s:Math.random()+.5}});
 let power=0,count=0,busy=false;
 function frame(){
  for(const f of flakes){
