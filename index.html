@@ -77,7 +77,7 @@ function tick(){
  $("h2").classList.toggle("on",now>=HERS||fresh("me"));
  const open=LETTERS.filter(l=>l[0]===null||now>=l[0]).reverse();
  const key=open.length+"";
- if(key!==shown){shown=key;$("letters").replaceChildren(...open.map(l=>{const a=document.createElement("article");a.textContent=l[1];return a}));if(now>=HERS)party=600}
+ if(key!==shown){shown=key;$("letters").replaceChildren(...open.map(l=>{const a=document.createElement("article");a.textContent=l[1];return a}));if(now>=HERS){party=600;$("letters").firstChild.insertAdjacentHTML("beforeend",'\n\n<a href="shar.html">Открыть снежный шар ❄️</a>')}}
 }
 // ===== связь между двумя телефонами =====
 const DB="https://podarunok-7e913-default-rtdb.europe-west1.firebasedatabase.app";
